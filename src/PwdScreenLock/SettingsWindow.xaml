@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="PwdScreenLock.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid x:Name="RootGrid" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Padding="22" Spacing="14">
+                <StackPanel Spacing="2">
+                    <TextBlock FontSize="22" FontWeight="SemiBold" Text="PwdScreenLock" />
+                    <TextBlock FontSize="13" Opacity="0.7" Text="密码锁屏 · 全局快捷键 Ctrl+Alt+L（可自定义）" />
+                </StackPanel>
+
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1" CornerRadius="8" Padding="16">
+                    <StackPanel Spacing="10">
+                        <TextBlock FontSize="16" FontWeight="SemiBold" Text="锁屏密码" />
+                        <TextBlock x:Name="PasswordStatusText" FontSize="13" Opacity="0.75" Text="尚未设置密码" />
+                        <PasswordBox x:Name="NewPasswordBox" Header="新密码" PlaceholderText="输入新密码" />
+                        <PasswordBox x:Name="ConfirmPasswordBox" Header="确认密码" PlaceholderText="再次输入密码" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="SavePasswordButton" Content="保存密码" Style="{StaticResource AccentButtonStyle}" />
+                            <Button x:Name="ClearPasswordButton" Content="清除密码" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1" CornerRadius="8" Padding="16">
+                    <StackPanel Spacing="10">
+                        <TextBlock FontSize="16" FontWeight="SemiBold" Text="触发方式" />
+                        <TextBlock x:Name="HotkeyText" FontSize="13" Text="当前快捷键：Ctrl + Alt + L" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="RecordHotkeyButton" Content="录制快捷键" />
+                            <Button x:Name="ResetHotkeyButton" Content="恢复默认" />
+                        </StackPanel>
+                        <TextBlock FontSize="12" Opacity="0.65"
+                                   Text="任务栏通知区域图标左键点击立即锁屏；右键菜单可打开设置或退出程序。" />
+                    </StackPanel>
+                </Border>
+
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1" CornerRadius="8" Padding="16">
+                    <StackPanel Spacing="10">
+                        <TextBlock FontSize="16" FontWeight="SemiBold" Text="防关机" />
+                        <ToggleSwitch x:Name="AntiShutdownToggle" Header="检测到关机/重启时强制阻止" />
+                        <TextBlock FontSize="12" Opacity="0.65"
+                                   Text="仅在程序运行期间生效；任务管理器强制结束进程或 Ctrl+Alt+Del 无法被拦截。" />
+                    </StackPanel>
+                </Border>
+
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1" CornerRadius="8" Padding="16">
+                    <StackPanel Spacing="10">
+                        <TextBlock FontSize="16" FontWeight="SemiBold" Text="锁屏后自动连续点击" />
+                        <ToggleSwitch x:Name="AutoClickToggle" Header="锁屏后按设定间隔模拟点击" />
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <Button x:Name="PickPointButton" Content="选择点击位置" />
+                            <TextBlock x:Name="PointText" VerticalAlignment="Center" FontSize="13" Opacity="0.75" Text="位置：屏幕中心" />
+                        </StackPanel>
+                        <NumberBox x:Name="IntervalBox" Header="点击间隔（毫秒，50-60000）"
+                                   Minimum="50" Maximum="60000" SmallChange="50" LargeChange="500"
+                                   SpinButtonPlacementMode="Inline" />
+                        <TextBlock FontSize="12" Opacity="0.65"
+                                   Text="点击会穿过锁屏层落到下方应用；请避开密码输入框所在区域。" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="LockNowButton" Content="立即锁屏" Style="{StaticResource AccentButtonStyle}" />
+                    <Button x:Name="ExitButton" Content="退出程序" />
+                </StackPanel>
+
+                <TextBlock FontSize="12" Opacity="0.6" TextWrapping="Wrap"
+                           Text="已知限制：Ctrl+Alt+Del、任务管理器结束进程、强制关机命令无法被普通用户态程序拦截。" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

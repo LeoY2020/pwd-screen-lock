@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+.vs/
+.trae/
+.tools/
+*.user
+*.suo
+*.zip
+*.log
