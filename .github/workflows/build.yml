@@ -11,6 +11,9 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
+      - name: Configure git hash algorithm
+        run: git config --global init.defaultObjectFormat sha256
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
