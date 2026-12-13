@@ -33,4 +33,21 @@
     </Content>
   </ItemGroup>
 
+  <!--
+    非打包（WindowsPackageType=None）的 WinUI 3 应用在 publish 时不会把编译后的 XAML（.xbf）
+    与应用自身的 .pri 资源索引复制到发布目录，缺少它们会导致启动时 XAML 资源加载失败
+    并崩溃（0xc000027b）。
+  -->
+  <Target Name="CopyWinUIResourcesToPublishDirectory" AfterTargets="Publish">
+    <ItemGroup>
+      <_AppPriInclude Include="$(TargetDir)$(AssemblyName).pri" Condition="Exists('$(TargetDir)$(AssemblyName).pri')" />
+      <_AppXbfInclude Include="$(TargetDir)**\*.xbf" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_AppPriInclude)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_AppXbfInclude)"
+          DestinationFiles="@(_AppXbfInclude->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="已复制 XAML 资源: @(_AppPriInclude) @(_AppXbfInclude->'%(Filename)')" />
+  </Target>
+
 </Project>

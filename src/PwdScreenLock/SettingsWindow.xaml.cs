@@ -82,6 +82,7 @@ public sealed partial class SettingsWindow : Window
 
         _instance._appWindow.Show();
         _instance.Activate();
+        NativeMethods.SetForegroundWindow(_instance._hwnd);
 
         if (!string.IsNullOrEmpty(message))
         {
